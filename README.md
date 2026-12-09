@@ -1,26 +1,28 @@
 # Mindy Chang — 作品集網站
 
-一個乾淨、響應式的靜態作品集網站,以純 HTML / CSS / JavaScript 打造,不需要任何建置工具。
-
-原本希望直接從 [mindychang.webflow.io](https://mindychang.webflow.io/) 匯入內容,但此環境的網路政策無法連線到該網域,因此這個版本是依照常見作品集網站版面重新設計的起點,**內容多為預留文字(標記 `TODO`),請替換成真實資訊**。
+從原始 [mindychang.webflow.io](https://mindychang.webflow.io/) 搬過來的靜態版本,保留原本 Webflow 產生的版面與樣式(class 名稱沿用,確保視覺一致),改用純 HTML / CSS / JavaScript,不依賴 Webflow 平台,也不需要任何建置工具。
 
 ## 結構
 
 ```
-index.html            主頁面(Hero / 關於我 / 作品集 / 專長 / 聯絡方式)
-assets/css/styles.css 樣式(含淺色 / 深色模式)
-assets/js/main.js     行動選單、年份等互動
-assets/img/           放置實際作品圖片的資料夾(目前為空,作品卡片先以色塊呈現)
+index.html            首頁(Hero / 作品集 WORKS / 頁尾)
+about.html            關於我頁面(佔位版,見下方「待辦」)
+assets/css/webflow.css 從 Webflow 匯出的版面樣式(保留原始 class,未改名)
+assets/js/main.js      行動選單開合、頁尾年份(取代原本的 jQuery + webflow.js)
+assets/img/            網站圖片(logo、首頁大圖、三個作品縮圖),已壓縮成 JPEG/PNG
 ```
 
-## 待你替換的內容
+## 跟原站的差異
 
-在 `index.html` 中搜尋 `TODO` 可以快速找到所有需要更新的地方,包含:
+- 拿掉了 jQuery 與 Webflow 的執行期 JS(`webflow.js`),用一段 vanilla JS 取代行動版選單開合,視覺行為一致
+- 拿掉了 Google Fonts 內嵌的巨大 CSS(原本 1MB+ 的 base64 字型檔),改用標準 Google Fonts `<link>` 载入 Playfair Display / Noto Sans TC
+- 圖片從原始 1–2MB 的 PNG 壓縮成 JPEG(品質 82),總重量從約 5.5MB 降到約 330KB
+- 拿掉「Made in Webflow」徽章與 Webflow 編輯器專用的 `data-wf-*`、`w-node-*` 屬性
 
-- Hero 自我介紹文字
-- 關於我的段落與經歷、所在地
-- 四個作品卡片的標題、分類、描述與連結(可替換 `assets/img/` 底下的真實截圖,並把 `.work-thumb` 換成 `<img>`)
-- 聯絡方式(Email、LinkedIn、Instagram 等連結)
+## 待辦
+
+- **`about.html` 是佔位頁**:存檔時只抓到首頁,原站 `/about` 頁面的內容沒有一起搬過來,請把該頁內容補給我(或用瀏覽器「網頁,完整」再存一次那個頁面)
+- `assets/css/webflow.css` 保留了完整的原始 Webflow CSS(含一些實際沒用到的元件樣式,如 slider、dropdown、lightbox),之後如果想精簡可以再處理,目前保留是為了確保樣式不跑掉
 
 ## 本機預覽
 

@@ -1,16 +1,28 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const navToggle = document.getElementById('navToggle');
-const primaryNav = document.getElementById('primaryNav');
+var navToggle = document.querySelector('.menu-button-2');
+var navMenu = document.getElementById('navMenu');
 
-navToggle.addEventListener('click', () => {
-  const isOpen = primaryNav.classList.toggle('is-open');
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-primaryNav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    primaryNav.classList.remove('is-open');
+if (navToggle && navMenu) {
+  var closeMenu = function () {
+    navMenu.removeAttribute('data-nav-menu-open');
+    navToggle.classList.remove('w--open');
     navToggle.setAttribute('aria-expanded', 'false');
+  };
+
+  var toggleMenu = function () {
+    var isOpen = navMenu.hasAttribute('data-nav-menu-open');
+    if (isOpen) {
+      closeMenu();
+    } else {
+      navMenu.setAttribute('data-nav-menu-open', '');
+      navToggle.classList.add('w--open');
+      navToggle.setAttribute('aria-expanded', 'true');
+    }
+  };
+
+  navToggle.addEventListener('click', toggleMenu);
+  navMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
   });
-});
+}
