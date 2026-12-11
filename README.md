@@ -5,10 +5,12 @@
 ## 結構
 
 ```
-index.html            首頁(Hero / 作品集 WORKS / 頁尾)
+index.html            首頁:個展版型「在邏輯與感官之間」(策展論述 / 展品輪播 / 年表 / 生活態度 / 參觀資訊)
 about.html            關於我頁面(佔位版,見下方「待辦」)
 assets/css/webflow.css 從 Webflow 匯出的版面樣式(保留原始 class,未改名)
-assets/js/main.js      行動選單開合、頁尾年份(取代原本的 jQuery + webflow.js)
+assets/css/exhibition.css 首頁個展版型樣式(含手機版 RWD)
+assets/js/exhibition.js   首頁展品輪播:滑到展區才從第一件開始,每 3 秒換一幅,滑過暫停
+assets/js/main.js      其他頁面的行動選單開合、頁尾年份(取代原本的 jQuery + webflow.js)
 assets/img/            網站圖片(logo、首頁大圖、三個作品縮圖),已壓縮成 JPEG/PNG
 ```
 
