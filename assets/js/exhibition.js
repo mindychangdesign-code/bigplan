@@ -1,3 +1,12 @@
+// 下滑後導覽列懸浮：捲離頂端時加上半透明底與陰影
+(function () {
+  var bar = document.querySelector('[data-topbar]');
+  if (!bar) return;
+  function update() { bar.classList.toggle('is-stuck', window.scrollY > 8); }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
 // 首頁展品輪播：滑到展區才從第一件開始，每 3 秒換一幅，滑過或聚焦時暫停
 (function () {
   var section = document.getElementById('works');

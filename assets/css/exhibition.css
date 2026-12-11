@@ -29,7 +29,11 @@ img { max-width: 100%; }
 .accent { color: var(--accent); }
 
 /* 頂部導覽 */
-.site-header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.topbar { position: sticky; top: 0; z-index: 50; background: var(--wall); transition: background .3s, box-shadow .3s; }
+.topbar.is-stuck { background: rgba(247, 246, 243, .86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line), 0 12px 24px -20px rgba(22, 24, 29, .35); }
+.topbar.is-stuck .site-header { padding-top: 10px; padding-bottom: 10px; border-bottom-color: transparent; }
+[id] { scroll-margin-top: 80px; }
+.site-header { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); transition: padding .3s, border-color .3s; }
 .brand { text-decoration: none; font-family: var(--latin); font-weight: 700; font-size: 15px; letter-spacing: 0.14em; }
 .brand span { font-weight: 400; color: var(--muted); }
 .nav { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; font-size: 14px; }
